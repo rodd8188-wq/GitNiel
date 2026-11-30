@@ -10,7 +10,7 @@ public class Cinta {
 			espacio[i] = 0;
 	}
 	
-	public void colocar(int tipo, int pos) {
+	public synchronized void colocar(int tipo, int pos) {
 		
 		espacio[pos] = tipo;
 		
@@ -18,7 +18,7 @@ public class Cinta {
 		
 	}
 	
-	public void recoger(int pos, int tipo) {
+	public synchronized void recoger(int pos, int tipo) {
 		
 		espacio[pos] = 0;
 		
@@ -47,23 +47,23 @@ public class Cinta {
 	}
 	
 	public void mostrarCinta() {
-		System.out.print("[");
+		String s = "[";
 		for(int i = 0; i < 3; i++) {
-			System.out.print(espacio[i]);
+			s += espacio[i];
 			if(i < 2)
-				System.out.print(", ");
+				s += ", ";
 		}
-		System.out.println("]");
+		System.out.println(s +"]");
 	}
 	
 	public void mostrarRecogidos() {
-		System.out.print("[");
+		String s = "[";
 		for(int i = 0; i < 3; i++) {
-			System.out.print(recogidos[i]);
+			s += recogidos[i];
 			if(i < 2)
-				System.out.print(", ");
+				s += ", ";
 		}
-		System.out.println("]");
+		System.out.println(s + "]");
 	}
 
 }

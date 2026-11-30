@@ -21,6 +21,8 @@ public class Empaquetador extends Thread{
 			
 			while(true) {
 				
+				sleep(10);
+				
 				if(cinta.comprobarTipoPosicion(tipo) != -1) {
 					
 					int pos = cinta.comprobarTipoPosicion(tipo);
@@ -35,14 +37,14 @@ public class Empaquetador extends Thread{
 					sleep((int)(Math.random()*(500-0+1))+0);
 
 				}else {
-					
-				//wait();
-					
+					//wait();
 				}
 			}
 			
+		} catch (InterruptedException e) {
+			System.out.println(e.getMessage());
 		} catch (Exception e) {
-			
+			System.out.println(e.getLocalizedMessage());
 		}
 		
 			
