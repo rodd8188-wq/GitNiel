@@ -4,8 +4,8 @@ import java.util.concurrent.Semaphore;
 
 public class Isla {
 	
-	private final int MAX_NAUFRAGOS = 100;
-	private final int MIN_NAUFRAGOS = 80;
+	private final int MAX_NAUFRAGOS = 1000;
+	private final int MIN_NAUFRAGOS = 800;
 	
 	private int numNaufragos = (int)(Math.random()*(MAX_NAUFRAGOS-MIN_NAUFRAGOS+1))+MIN_NAUFRAGOS;
 	
@@ -39,7 +39,7 @@ public class Isla {
             
             System.out.println("La balsa actual es Balsa " + idBarca + " y rescatamos a " + rescatados);
             System.out.println("\nQuedan " + numNaufragos + " náufragos");
-
+            
             Thread.sleep(randomNum(2000, 3000));
             
             
