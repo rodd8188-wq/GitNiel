@@ -47,7 +47,9 @@ public class Colocador extends Thread{
 		try {
 			sleep(2000);
 		} catch (InterruptedException e) {
-			
+			System.out.println(e.getMessage());
+		} catch (Exception e) {
+			System.out.println(e.getLocalizedMessage());
 		}
 		
 		System.out.println("************************************************************");
