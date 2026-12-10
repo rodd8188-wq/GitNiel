@@ -15,11 +15,17 @@
 		<class>model.RegionAreas</class>
 		<class>model.Regions</class>
 		<properties>
-			<property name="jakarta.persistence.jdbc.url"
-				value="jdbc:mariadb://localhost:3306/naciones" />
+			
+			<!-- <property name="jakarta.persistence.jdbc.url"
+				value="jdbc:mariadb://localhost:3306/naciones" /> -->
+			
+			<property name="jakarta.persistence.jdbc.url" 
+				value="jdbc:mysql://localhost:3306/naciones"/>
+			
 			<property name="jakarta.persistence.jdbc.user" value="profe" />
 			<property name="jakarta.persistence.jdbc.password"
 				value="abc123" />
+			
 			<!-- Crea/actualiza las tablas a partir de las entidades -->
 			<property name="hibernate.hbm2ddl.auto" value="update" />
 			<!-- Muestra el SQL que genera Hibernate -->

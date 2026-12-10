@@ -38,6 +38,11 @@
 			<version>3.5.1</version>
 		</dependency>
 
+		<dependency>
+			<groupId>com.jpa.niel</groupId>
+			<artifactId>adat-jpa3</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
