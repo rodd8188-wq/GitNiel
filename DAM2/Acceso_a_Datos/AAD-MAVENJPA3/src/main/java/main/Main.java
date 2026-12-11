@@ -212,6 +212,7 @@ public class Main {
 		String jpql2 = "FROM Regions WHERE continents = :continente";
 		String jpql3 = "FROM Countries WHERE regions = :region";
 		String jpql4 = "FROM CountryLanguages WHERE countries = :pais";
+		String jpql5 = "FROM CountryStats WHERE countries = :pais";
 		
 		try {
 			
@@ -226,6 +227,19 @@ public class Main {
 				
 				for(Countries p: paises) {
 					List<CountryLanguages> countryLanguages = em.createQuery(jpql4, CountryLanguages.class).setParameter("pais", p).getResultList();
+					
+					List<CountryStats> countryStats = em.createQuery(jpql5, CountryStats.class).setParameter("pais", p).getResultList();
+					
+					for(CountryStats cs: countryStats) {
+						
+						em.remove(cs);
+					}
+					
+					for(CountryLanguages cl: countryLanguages) {
+						
+						
+						em.remove(cl);
+					}
 					
 					
 					em.remove(p);
