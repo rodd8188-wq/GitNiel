@@ -231,7 +231,7 @@ public class Main {
 					List<CountryStats> countryStats = em.createQuery(jpql5, CountryStats.class).setParameter("pais", p).getResultList();
 					
 					for(CountryStats cs: countryStats) {
-						
+							
 						em.remove(cs);
 					}
 					
@@ -256,7 +256,9 @@ public class Main {
 			
 		} catch (Exception e) {
 			tx.rollback();
-			System.out.println("ERROR: " + e.getMessage());
+			System.out.print("ERROR: ");
+			e.printStackTrace();
+			System.out.println();
 		}
 		
 		

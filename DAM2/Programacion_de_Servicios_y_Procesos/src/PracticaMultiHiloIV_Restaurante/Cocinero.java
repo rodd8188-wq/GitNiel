@@ -24,52 +24,57 @@ public class Cocinero extends Thread {
 		
 		while(cocinadas < 15) {
 			
+			int pos = -1;
+			
 			try {
 				
 				synchronized (this) {
 					
-					int pos = horno.comprobarHorno();
-
-					if (pos == -1)
-					    wait();
+					sleep(10);
 					
-					else {
+					if (horno.comprobarHorno() == -1) {
+					    wait();
+					} else {
 						
-						cocinar(especialidad);
+						System.out.println("Preparando " + especialidad);
 						
+						pos = horno.comprobarHorno();
 						horno.colocar(pos, especialidad);
-						
 					}
+					
+					System.out.println(horno.mostrarHorno());
+					
+					notifyAll();
 				}
 				
-			} catch (InterruptedException e) {
+				
+				
+				//sleep(100);
+				
+				/*	
+				if (pos != -1) {
+					
+					horno.colocar(pos, especialidad);
+					
+					if(especialidad == 'H') {
+						System.out.println("Preparando una hamburguesa...");
+						// Entre 0 y 300 ms
+						sleep((int)(Math.random()*(300-0+1))+0);
+						System.out.print("Hamburguesa preparada para el reparto. " + horno.mostrarHorno() + "\n");
+						
+					} else {
+						System.out.println("Preparando una pizza...");
+						// Entre 0 y 200 ms
+						sleep((int)(Math.random()*(200-0+1))+0);
+						System.out.print("Pizza preparada para el reparto. " + horno.mostrarHorno() + "\n");
+					}
+				}
+				*/
+				
+			} catch (Exception e) {
 				e.getMessage();
 			}
 			
-		}
-		
-	}
-	
-	public void cocinar(int esp) {
-		
-		try {
-			
-			if(esp == 'H') {
-				System.out.println("Preparando una hamburguesa...");
-				// Entre 0 y 300 ms
-				sleep((int)(Math.random()*(300-0+1))+0);
-				System.out.print("Hamburguesa preparada para el reparto. " + horno.mostrarHorno() + "\n");
-				
-			} else {
-				System.out.println("Preparando una pizza...");
-				// Entre 0 y 200 ms
-				sleep((int)(Math.random()*(200-0+1))+0);
-				System.out.print("Pizza preparada para el reparto. " + horno.mostrarHorno() + "\n");
-			}
-			
-			
-		} catch (InterruptedException e) {
-			System.out.println(e.getMessage());
 		}
 		
 	}

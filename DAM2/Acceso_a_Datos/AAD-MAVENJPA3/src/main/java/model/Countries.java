@@ -72,7 +72,7 @@ public class Countries  implements java.io.Serializable {
         this.countryId = countryId;
     }
 
-@ManyToOne(fetch=FetchType.LAZY)
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name="region_id", nullable=false)
     public Regions getRegions() {
         return this.regions;
@@ -102,7 +102,7 @@ public class Countries  implements java.io.Serializable {
         this.area = area;
     }
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.DATE)	// Comentar
     @Column(name="national_day", length=10)
     public Date getNationalDay() {
         return this.nationalDay;

@@ -1,5 +1,7 @@
 package PracticaMultiHiloIV_Restaurante;
 
+import java.util.Arrays;
+
 public class Horno {
 	
 	char[] espacio = new char[5];
@@ -14,28 +16,44 @@ public class Horno {
 			espacio[i] = 'X';
 	}
 	
-	public synchronized void colocar(int pos, char esp) {
+	public void colocar(int pos, char esp) {
 		
 		espacio[pos] = esp;
 		
 	}
 	
-	public synchronized int comprobarHorno() {
+	public char getEspacio(int i) {
+		return espacio[i];
+	}
+	
+	public int comprobarHornoRecoger() {
 		
 		for(int i = 0; i < 5; i++) {
-			
-			if(espacio[i] == 'X') {
-				//reservarEspacio(i);
+			if(espacio[i] == 'H' )
 				return i;
-			}
+			
+		}
+		for(int i = 0; i < 5; i++) {
+			if(espacio[i] == 'P')
+				return i;
 		}
 		
 		return -1;
 	}
 	
+	public int comprobarHorno() {
+		
+		for(int i = 0; i < 5; i++) {
+			if(espacio[i] == 'X') {
+				return i;
+			}
+		}
+		return -1;
+	}
+	
 	public void reservarEspacio(int pos) {
 		espacio[pos] = 'R';
-		
+		//mostrarHorno();
 	}
 	
 	public synchronized void recoger() {
@@ -49,13 +67,7 @@ public class Horno {
 	}
 	
 	public String mostrarHorno() {
-		String s = "[";
-		for(int i = 0; i < 5; i++) {
-			s += espacio[i];
-			if(i < 4)
-				s += ", ";
-		}
-		return s + "]";
+		return Arrays.toString(espacio);
 	}
 	
 }
