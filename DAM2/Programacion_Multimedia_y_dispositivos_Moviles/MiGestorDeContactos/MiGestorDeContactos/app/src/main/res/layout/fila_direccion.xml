@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila para una dirección: etiqueta, calle, ciudad, código postal y botón quitar -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginTop="8dp">
+
+    <EditText
+        android:id="@+id/etEtiqueta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Etiqueta (Casa, Trabajo...)"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etCalle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Calle / vía"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etCiudad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ciudad"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etCp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Código postal"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btnQuitar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quitar dirección" />
+</LinearLayout>
