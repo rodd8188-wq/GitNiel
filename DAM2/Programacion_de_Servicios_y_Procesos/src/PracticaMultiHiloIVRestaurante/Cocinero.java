@@ -28,7 +28,8 @@ public class Cocinero extends Thread{
 				synchronized (horno) {
 					pos = horno.primeraPosicionVacia();
 					
-					horno.reservar(pos);
+					if(pos >= 0)
+						horno.reservar(pos);
 					
 					/*
 					if(pos == -1)
@@ -37,7 +38,7 @@ public class Cocinero extends Thread{
 					*/
 				}
 				
-				if(pos > -1) {
+				if(pos >= 0) {
 					
 					horno.cocinar(tipo, pos);
 					
@@ -60,7 +61,7 @@ public class Cocinero extends Thread{
 			horno.setTerminado(true);
 			
 		} catch (Exception e) {
-			System.out.println("ERROR: " + e.getMessage());
+			System.out.println("ERROR Cocinero: " + e.getMessage());
 		}
 		
 	}

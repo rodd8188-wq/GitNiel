@@ -28,12 +28,14 @@ public class Repartidor extends Thread{
 				
 				if(horno.getTerminado() == true) {
 					System.out.println("======================================\n" +
-							"El repartidor " + nombre + "ha repartido " + 
+							"El repartidor " + nombre + " ha repartido " + 
 							pRepartidas + " pizzas." + 
-							"El repartidor " + nombre + "ha repartido " + 
-							hRepartidas + " hamburguesas." + 
+							"\nEl repartidor " + nombre + " ha repartido " + 
+							hRepartidas + " hamburguesas. \n" + 
 							"======================================");
+					break;
 				}
+				
 				
 				synchronized (horno) {
 					pos = horno.primeraPosicionLLena();
@@ -44,7 +46,7 @@ public class Repartidor extends Thread{
 					*/
 				}
 				
-				if(pos > -1) {
+				if(pos >= 0) {
 					
 					if(horno.getEspacio(pos) == 'H')
 						hRepartidas++;
@@ -66,7 +68,7 @@ public class Repartidor extends Thread{
 			}
 			
 		} catch (InterruptedException e) {
-			System.out.println("ERROR: " + e.getMessage());
+			System.out.println("ERROR Repartidor: " + e.getMessage());
 		}
 		
 	}
