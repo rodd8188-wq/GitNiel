@@ -1,4 +1,4 @@
-package PracticaMultiHiloIV_Restaurante;
+package PracticaMultiHiloIV_RestauranteMal;
 
 public class Repartidor extends Thread{
 	

@@ -1,4 +1,4 @@
-package PracticaMultiHiloIV_Restaurante;
+package PracticaMultiHiloIV_RestauranteMal;
 
 import java.util.Arrays;
 

@@ -1,4 +1,4 @@
-package PracticaMultiHiloIV_Restaurante;
+package PracticaMultiHiloIV_RestauranteMal;
 
 public class Cocinero extends Thread {
 	
