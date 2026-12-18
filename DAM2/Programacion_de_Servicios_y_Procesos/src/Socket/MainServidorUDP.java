@@ -14,7 +14,7 @@ public class MainServidorUDP {
 		
 		// Esperar al diagrama
 		System.out.println("Esperando diagrama.....");
-
+		
 		// Vacio solo defino el tamaño de lo que se envia
 		DatagramPacket recibo = new DatagramPacket(bufer, bufer.length);
 		
